@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cosmetic Cabinet · The Beauty Index</title>
+<meta name="description" content="My Vanity: your own beauty inventory, kept privately in your browser, powering Dress Me, Vesper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--parch:#f6efe0;--parch2:#efe5d0;--paper:#fbf7ec;--ink:#2a1d18;--muted:#6d5b4f;--burg:#6e2433;--gold:#a58a55;--goldtx:#7a5f1f;--line:rgba(122,95,31,.32);--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:400 16px/1.6 var(--sans);background:radial-gradient(1200px 600px at 10% -10%,rgba(185,133,138,.13),transparent 60%),radial-gradient(900px 500px at 100% 0,rgba(165,138,85,.14),transparent 60%),var(--parch)}
+a{color:inherit}:focus-visible{outline:2px solid var(--burg);outline-offset:3px}.wrap{max-width:1120px;margin:0 auto;padding:0 22px 40px}
+.back{display:inline-block;margin:20px 16px 0 0;font:500 12px var(--mono);letter-spacing:.08em;text-decoration:none;color:var(--muted)}.back:hover{color:var(--burg)}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--goldtx)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05}
+.masthead{text-align:center;padding:24px 0 4px}.masthead h1{font-size:clamp(42px,8vw,78px);margin:8px 0}.masthead .sub{font:italic 500 clamp(20px,3vw,26px) var(--serif);color:var(--burg);margin:0}
+.privacy{max-width:760px;margin:16px auto 0;padding:10px 16px;border:1px solid var(--line);background:var(--paper);border-radius:4px;font-size:14px;color:var(--muted);text-align:center}.privacy b{color:var(--burg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tab,.chip,.btn,.sm{font:500 12px var(--mono);letter-spacing:.05em;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;padding:8px 15px}
+.tab:hover,.chip:hover{border-color:var(--burg)}.tab[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--burg);border-color:var(--burg);color:#fff}
+.btn{background:var(--burg);border-color:var(--burg);color:#fff;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;display:inline-block}.btn:hover{background:#561b28}.btn.alt{background:transparent;color:var(--burg)}.btn.alt:hover{background:rgba(110,36,51,.08)}
+.sm{padding:5px 11px;font-size:11px}.danger{color:#8a1c1c;border-color:#8a1c1c}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+input[type=search],input[type=text],input[type=date],input[type=number],input[type=url],select,textarea{font:400 15px var(--sans);padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fffdf7;color:var(--ink);max-width:100%}
+.tools input[type=search]{flex:1;min-width:200px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.count{font:500 12px var(--mono);color:var(--muted);margin:0 0 12px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rec{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}
+.rec[data-own="owned"]{border-left:3px solid var(--burg)}
+.rec .brand{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--goldtx)}
+.rec h3{font-size:23px;padding-right:34px}.rec h3.unk{font-style:italic;font-weight:500;color:var(--muted)}
+.rec .cat{font:500 11px var(--mono);color:var(--muted);letter-spacing:.04em}
+.fav{position:absolute;top:10px;right:10px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--gold);line-height:1}.fav[aria-pressed="false"]{color:rgba(122,95,31,.4)}
+.tag{display:inline-block;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.tag.id{border-color:var(--burg);color:var(--burg)}.tag.warn{border-color:#8a1c1c;color:#8a1c1c}.tag.sug{border-style:dashed}
+.tagrow{display:flex;flex-wrap:wrap;gap:5px}.rec .row{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.rec img{width:100%;max-height:120px;object-fit:cover;border-radius:3px}
+.empty{border:1px dashed var(--line);border-radius:4px;padding:36px 22px;text-align:center;color:var(--muted)}.empty h2{font-size:30px;color:var(--ink);margin-bottom:8px}.empty .tools{justify-content:center;margin-top:14px}
+section.blk{margin-top:22px}.blk h2{font-size:30px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:16px}
+.form2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fld label{display:block;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);margin-bottom:3px}.fld select,.fld input,.fld textarea{width:100%}
+.layers{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px;counter-reset:l}.layers li{counter-increment:l;padding:10px 14px 10px 44px;position:relative;border:1px solid var(--line);background:#fffdf7;border-radius:4px}
+.layers li::before{content:counter(l,upper-roman);position:absolute;left:12px;top:8px;font:600 20px var(--serif);color:var(--burg)}.layers b{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--goldtx);display:block}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}.item{padding:12px 14px;border:1px solid var(--line);background:var(--paper);border-radius:4px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.item h4{font-size:21px}.item p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:rgba(122,95,31,.18);overflow:hidden;width:140px}.bar i{display:block;height:100%;background:var(--burg)}
+ol.steps{margin:8px 0 0;padding-left:20px}ol.steps li{margin-bottom:6px}
+.note{font:italic 500 16px var(--serif);color:var(--muted);margin:10px 0}
+dialog{border:1px solid var(--gold);border-radius:6px;background:var(--paper);color:var(--ink);padding:0;max-width:min(760px,94vw);width:100%}dialog::backdrop{background:rgba(42,29,24,.5)}
+.dlg{padding:20px}.dlg h2{font-size:30px;margin-bottom:12px}.dlg .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;max-height:150px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fffdf7}.checks label{font-size:14px;display:flex;gap:6px;align-items:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font:500 12px var(--mono);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}.toast.on{opacity:1}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.form2{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.wrap{padding:0 14px 40px}.grid{grid-template-columns:1fr}.form2{grid-template-columns:1fr}.tabs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.tab{flex:none}.chips{flex-wrap:nowrap;overflow-x:auto}.chip{flex:none}}
+</style>
+</head>
+<body><div class="wrap">
+ <a class="back" href="index.html">← The Beauty Index</a><a class="back" href="dress-me-vesper.html">Dress Me, Vesper →</a>
+ <header class="masthead"><div class="eyebrow">The Beauty Index · My Vanity</div><h1>The Cosmetic Cabinet</h1><p class="sub">Everything you own, and everything it can do.</p>
+  <div class="privacy"><b>Private by default.</b> Your inventory is stored only in this browser. It is never uploaded. Export a backup file to keep it safe, and do not commit that file to a public GitHub repository.</div></header>
+ <nav class="tabs" role="tablist" aria-label="Cabinet sections" id="tabs"></nav>
+ <main id="main"></main>
+</div>
+<dialog id="dlg"></dialog><div class="toast" id="toast" role="status"></div>
+<noscript><p style="text-align:center;padding:40px">The Cosmetic Cabinet needs JavaScript.</p></noscript>
+<script src="face-files-data.js"></script><script src="dress-me-rules.js"></script><script src="vesper-recipes.js"></script>
+<script src="cabinet-rules.js"></script><script src="cabinet-sample.js"></script><script src="cabinet-engine.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.Cabinet,R=window.CABINET_RULES,F=window.FACEFILES,DR=window.DRESSME_RULES;
+var st={tab:"cabinet",q:"",cat:"",fav:false,needid:false,own:""},main=document.getElementById("main"),dlg=document.getElementById("dlg");
+function add(e,c){if(c==null||c===false)return;if(Array.isArray(c))c.forEach(function(x){add(e,x)});else e.appendChild(typeof c==="string"?document.createTextNode(c):c)}
+function h(tag,a){var e=document.createElement(tag),i=2,k;if(a)for(k in a){var v=a[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k==="value")e.value=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v)}for(;i<arguments.length;i++)add(e,arguments[i]);return e}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2000)}
+var TABS=[["cabinet","Cabinet"],["lips","Lip Cocktails"],["hair","Hair Recipes"],["scent","Scent Library"],["looks","Looks and Products"]];
+function tabs(){document.getElementById("tabs").replaceChildren.apply(document.getElementById("tabs"),TABS.map(function(t){return h("button",{type:"button",class:"tab",role:"tab","aria-selected":String(st.tab===t[0]),onclick:function(){st.tab=t[0];draw()}},t[1])}))}
+function draw(){tabs();({cabinet:vCabinet,lips:vLips,hair:vHair,scent:vScent,looks:vLooks})[st.tab]()}
+function options(list,sel,blank){return[blank!=null&&h("option",{value:""},blank)].concat(list.map(function(o){var v=o.v!==undefined?o.v:o,l=o.l||o;return h("option",{value:v,selected:String(v)===String(sel)?"selected":null},l)}))}
+function ownedOf(cat,sub){return C.all().filter(function(r){return r.ownership==="owned"&&r.category===cat&&r.subcategory===sub})}
+/* ---------- import / export ---------- */
+function download(){var b=new Blob([JSON.stringify(C.exportData(),null,1)],{type:"application/json"}),a=h("a",{href:URL.createObjectURL(b),download:"my-cosmetic-cabinet-backup.json"});document.body.appendChild(a);a.click();a.remove();toast("Backup downloaded. Keep it private.")}
+function importText(txt,mode){try{var n=C.importData(JSON.parse(txt),mode);toast("Imported "+n+" products");draw()}catch(e){toast("Could not import: "+e.message)}}
+function importFile(mode){var i=h("input",{type:"file",accept:"application/json,.json"});i.addEventListener("change",function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importText(r.result,mode)};r.readAsText(f)});i.click()}
+function pasteDlg(){var ta=h("textarea",{rows:"10",style:"width:100%","aria-label":"Inventory JSON",placeholder:"Paste your inventory JSON here"});
+ openDlg(h("div",{class:"dlg"},h("h2",{text:"Paste inventory JSON"}),h("p",{class:"note",text:"Accepts a structured inventory or a backup exported from this page. Importing replaces what is here."}),ta,
+  h("div",{class:"actions"},h("button",{type:"button",class:"btn alt",onclick:function(){dlg.close()}},"Cancel"),h("button",{type:"button",class:"btn",onclick:function(){dlg.close();importText(ta.value,"replace")}},"Import"))))}
+function openDlg(node){dlg.replaceChildren(node);if(!dlg.open)dlg.showModal()}
+/* ---------- cabinet ---------- */
+function filtered(){var q=st.q.toLowerCase();return C.all().filter(function(r){
+ if(st.cat&&r.category!==st.cat)return false;if(st.fav&&!r.favorite)return false;if(st.needid&&r.idStatus==="identified")return false;if(st.own&&r.ownership!==st.own)return false;
+ if(q){var t=[r.brand,r.name,r.category,r.subcategory,r.shade,r.colorFamily,r.finish,r.notes].join(" ").toLowerCase();if(t.indexOf(q)<0)return false}return true})}
+function expiry(r){if(!r.expiryDate)return null;var d=new Date(r.expiryDate),n=new Date();if(d<n)return{t:"Expired",c:"warn"};if((d-n)/864e5<90)return{t:"Expires soon",c:"warn"};return{t:"Exp "+r.expiryDate,c:""}}
+function recCard(r){var ex=expiry(r),a=r.attrs||{},idl=(R.idStatuses.filter(function(s){return s.v===r.idStatus})[0]||{}).l||r.idStatus;
+ return h("li",{class:"rec","data-own":r.ownership},
+  h("button",{type:"button",class:"fav","aria-pressed":String(!!r.favorite),"aria-label":(r.favorite?"Unfavorite ":"Favorite ")+C.label(r),onclick:function(){C.fav(r.id);draw()}},r.favorite?"★":"☆"),
+  r.image&&h("img",{src:r.image,alt:"",loading:"lazy"}),h("div",{class:"brand",text:r.brand||"Brand not specified"}),
+  h("h3",{class:r.name?"":"unk",text:r.name||"Product name not specified"}),h("div",{class:"cat",text:r.category+" · "+r.subcategory}),
+  h("div",{class:"tagrow"},r.shade&&h("span",{class:"tag",text:"Shade: "+r.shade}),r.colorFamily&&h("span",{class:"tag",text:r.colorFamily}),r.finish&&h("span",{class:"tag",text:r.finish}),
+   h("span",{class:"tag id",text:idl}),r.ownership!=="owned"&&h("span",{class:"tag warn",text:r.ownership}),ex&&h("span",{class:"tag "+ex.c,text:ex.t}),r.rating&&h("span",{class:"tag",text:"★ "+r.rating}),
+   a.exactVariantConfirmed===false&&h("span",{class:"tag warn",text:"Variant unconfirmed"}),a.tagsSource==="suggested"&&h("span",{class:"tag sug",text:"Suggested scent tags"})),
+  r.notes&&h("p",{class:"cat",text:r.notes}),
+  h("div",{class:"row"},h("button",{type:"button",class:"sm",onclick:function(){editDlg(r.id)}},"Edit")))}
+function vCabinet(){var all=C.all();
+ if(!all.length){main.replaceChildren(h("div",{class:"empty"},h("h2",{text:"Your cabinet is empty"}),h("p",{text:"Import your own inventory (it stays in this browser), add products one at a time, or look around with a fictional sample."}),
+  h("div",{class:"tools"},h("button",{class:"btn",type:"button",onclick:function(){importFile("replace")}},"Import a file"),h("button",{class:"btn alt",type:"button",onclick:pasteDlg},"Paste JSON"),h("button",{class:"btn alt",type:"button",onclick:function(){editDlg(null)}},"Add a product"),h("button",{class:"btn alt",type:"button",onclick:function(){C.loadSample();toast("Fictional sample loaded");draw()}},"Load fictional sample"))));return}
+ var counts={};all.forEach(function(r){counts[r.category]=(counts[r.category]||0)+1});var list=filtered(),prof=C.profile(),cp=prof.complexionProfile;
+ var q=h("input",{type:"search",placeholder:"Search brand, product, shade, notes",value:st.q,"aria-label":"Search the cabinet"});q.addEventListener("input",function(){st.q=q.value;grid.replaceChildren.apply(grid,gridItems());cnt.textContent=cntText()});
+ var grid=h("ul",{class:"grid"}),cnt=h("p",{class:"count"});function gridItems(){var l=filtered();return l.length?l.map(recCard):[h("li",{class:"empty"},"Nothing matches. Try clearing a filter.")]}function cntText(){return filtered().length+" of "+all.length+" products"}
+ grid.replaceChildren.apply(grid,gridItems());cnt.textContent=cntText();
+ main.replaceChildren(
+  h("div",{class:"tools"},q,h("button",{class:"btn",type:"button",onclick:function(){editDlg(null)}},"Add product"),h("button",{class:"sm",type:"button",onclick:download},"Export backup"),h("button",{class:"sm",type:"button",onclick:function(){importFile("replace")}},"Import file"),h("button",{class:"sm",type:"button",onclick:pasteDlg},"Paste JSON"),h("button",{class:"sm danger",type:"button",onclick:function(){confirmDlg("Delete the whole cabinet from this browser? Export a backup first if you want to keep it.",function(){C.clear();draw()})}},"Delete all")),
+  h("div",{class:"chips",role:"group","aria-label":"Category"},h("button",{class:"chip",type:"button","aria-pressed":String(!st.cat),onclick:function(){st.cat="";draw()}},"All"),Object.keys(R.categories).filter(function(c){return counts[c]}).map(function(c){return h("button",{class:"chip",type:"button","aria-pressed":String(st.cat===c),onclick:function(){st.cat=c;draw()}},c+" "+counts[c])})),
+  h("div",{class:"chips"},h("button",{class:"chip",type:"button","aria-pressed":String(st.fav),onclick:function(){st.fav=!st.fav;draw()}},"★ Favorites"),h("button",{class:"chip",type:"button","aria-pressed":String(st.needid),onclick:function(){st.needid=!st.needid;draw()}},"Needs identifying")),
+  cp&&h("p",{class:"note",text:"Complexion profile: "+[cp.depth,(cp.undertonePreference||[]).join(" / ")+" undertone",cp.referenceShade&&("reference "+cp.referenceShade+(cp.exactShadeConfirmed===false?" (exact shade unconfirmed)":""))].filter(Boolean).join(" · ")}),
+  (prof.confirmedNotOwned||[]).length>0&&h("p",{class:"note",text:"Not in your cabinet: "+prof.confirmedNotOwned.join(", ")+". Dress Me will list these as missing, never as owned."}),cnt,grid)}
+function confirmDlg(msg,yes){openDlg(h("div",{class:"dlg"},h("h2",{text:"Are you sure?"}),h("p",{text:msg}),h("div",{class:"actions"},h("button",{type:"button",class:"btn alt",onclick:function(){dlg.close()}},"Cancel"),h("button",{type:"button",class:"btn danger",onclick:function(){dlg.close();yes()}},"Yes, delete"))))}
+function fld(label,node,cls){return h("div",{class:"fld "+(cls||"")},h("label",{text:label}),node)}
+function editDlg(id){var r=id?C.get(id):null,isNew=!r;r=r||{brand:"",name:"",category:"Lips",subcategory:"Lipstick",ownership:"owned",idStatus:"identified",compatibleLooks:[],attrs:{}};
+ var a=r.attrs||{},f={};
+ function inp(k,type,val){return f[k]=h("input",{type:type||"text",value:val==null?"":val})}
+ var cat=h("select",null,options(Object.keys(R.categories),r.category)),sub=h("select");
+ function fillSub(){sub.replaceChildren.apply(sub,options(R.categories[cat.value]||[],r.subcategory))}cat.addEventListener("change",function(){r.subcategory=null;fillSub();frag.style.display=cat.value==="Fragrance"?"":"none"});fillSub();
+ var own=h("select",null,options(R.ownershipStates,r.ownership)),ids=h("select",null,options(R.idStatuses,r.idStatus)),rate=h("select",null,options([1,2,3,4,5].map(function(n){return{v:n,l:"★ "+n}}),r.rating,"No rating"));
+ var favc=h("input",{type:"checkbox",checked:r.favorite?"checked":null}),imgData=r.image||null;
+ var imgf=h("input",{type:"file",accept:"image/*"});imgf.addEventListener("change",function(){var fl=imgf.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL("image/jpeg",.75);toast("Image attached")};im.src=rd.result};rd.readAsDataURL(fl)});
+ var looks=C.candidates(),checks=h("div",{class:"checks"},looks.map(function(c){return h("label",null,h("input",{type:"checkbox","data-id":c.id,checked:(r.compatibleLooks||[]).indexOf(c.id)>-1?"checked":null}),c.name)}));
+ var notes=h("textarea",{rows:"3"});notes.value=r.notes||"";
+ var occ=inp("occ","text",(a.occasions||[]).join(", ")),mood=inp("mood","text",(a.mood||[]).join(", ")),seas=inp("seas","text",(a.seasons||[]).join(", ")),desc=inp("desc","text",a.description||""),vc=h("input",{type:"checkbox",checked:a.exactVariantConfirmed?"checked":null});
+ var frag=h("div",{class:"fld",style:"grid-column:1/-1;display:"+(r.category==="Fragrance"?"":"none")},h("div",{class:"form2"},fld("Occasions (comma separated)",occ),fld("Moods",mood),fld("Seasons",seas),fld("Description (e.g. bottle)",desc),h("div",{class:"fld"},h("label",null,"Exact variant confirmed"),vc)));
+ function list(s){return s.split(",").map(function(x){return x.trim()}).filter(Boolean)}
+ function num(s){return s===""?null:s}
+ var body=h("div",{class:"dlg"},h("h2",{text:isNew?"Add a product":"Edit product"}),
+  h("div",{class:"form2"},fld("Brand",inp("brand","text",r.brand)),fld("Product name",inp("name","text",r.name)),fld("Category",cat),fld("Subcategory",sub),fld("Shade name",inp("shade","text",r.shade)),fld("Color family",inp("colorFamily","text",r.colorFamily)),
+   fld("Finish",inp("finish","text",r.finish)),fld("Texture",inp("texture","text",r.texture)),fld("Ownership",own),fld("Identification",ids),fld("Personal rating",rate),h("div",{class:"fld"},h("label",null,"Favorite"),favc),
+   fld("Purchase date",inp("purchaseDate","date",r.purchaseDate)),fld("Expiration date",inp("expiryDate","date",r.expiryDate)),fld("Price",inp("price","text",r.price)),fld("Shopping link",inp("link","url",r.link),""),fld("Product image",imgf),
+   frag,fld("Notes",notes,"") ,h("div",{class:"fld",style:"grid-column:1/-1"},h("label",null,"Works with these looks"),checks)),
+  h("p",{class:"note",text:"Leave a field empty if you do not know it. Unknown stays unknown."}),
+  h("div",{class:"actions"},h("div",null,!isNew&&h("button",{type:"button",class:"btn alt danger",onclick:function(){dlg.close();confirmDlg("Delete this product?",function(){C.remove(r.id);toast("Deleted");draw()})}},"Delete")),
+   h("div",{style:"display:flex;gap:10px"},h("button",{type:"button",class:"btn alt",onclick:function(){dlg.close()}},"Cancel"),h("button",{type:"button",class:"btn",onclick:function(){
+    var v=function(k){return f[k].value.trim()||null},at=JSON.parse(JSON.stringify(a));
+    if(cat.value==="Fragrance"){at.occasions=list(occ.value);at.mood=list(mood.value);at.seasons=list(seas.value);if(desc.value.trim())at.description=desc.value.trim();else delete at.description;at.exactVariantConfirmed=vc.checked;if(at.tagsSource==="suggested")at.tagsSource="edited"}
+    var rec={brand:v("brand"),name:v("name"),category:cat.value,subcategory:sub.value,shade:v("shade"),colorFamily:v("colorFamily"),finish:v("finish"),texture:v("texture"),ownership:own.value,idStatus:ids.value,rating:rate.value?+rate.value:null,favorite:favc.checked,
+     purchaseDate:v("purchaseDate"),expiryDate:v("expiryDate"),price:v("price"),link:v("link"),image:imgData,notes:notes.value.trim(),attrs:at,
+     compatibleLooks:[].slice.call(checks.querySelectorAll("input:checked")).map(function(x){return x.getAttribute("data-id")})};
+    if(isNew)C.add(rec);else C.update(r.id,rec);dlg.close();toast(isNew?"Product added":"Saved");draw()}},"Save"))));
+ openDlg(body)}
+/* ---------- lip cocktails ---------- */
+function vLips(){var liners=ownedOf("Lips","Lip liner"),sticks=ownedOf("Lips","Lipstick"),gloss=ownedOf("Lips","Lip gloss"),sel={};
+ if(!C.active()){main.replaceChildren(emptyNote());return}
+ function sl(k,list,label){return sel[k]=h("select",{"aria-label":label},options(list.map(function(r){return{v:r.id,l:C.label(r)}}),"","None"))}
+ var name=h("input",{type:"text",placeholder:"Name this cocktail",style:"width:100%"}),notes=h("input",{type:"text",placeholder:"Notes (optional)",style:"width:100%"}),prev=h("ol",{class:"layers"});
+ function pv(){var rows=[["Liner",sel.l.value],["Lipstick",sel.s.value],["Gloss",sel.g.value]].filter(function(x){return x[1]});prev.replaceChildren.apply(prev,rows.length?rows.map(function(x){var r=C.get(x[1]);return h("li",null,h("b",{text:x[0]}),C.label(r))}):[h("li",null,"Choose at least one layer. Apply liner first, then lipstick, then gloss.")])}
+ sl("l",liners,"Lip liner");sl("s",sticks,"Lipstick");sl("g",gloss,"Gloss");[sel.l,sel.s,sel.g].forEach(function(s){s.addEventListener("change",pv)});pv();
+ function rnd(list){return list.length?list[Math.floor(Math.random()*list.length)].id:""}
+ var saved=h("ul",{class:"list"});function drawSaved(){var l=C.Lip.list();saved.replaceChildren.apply(saved,l.length?l.map(function(c){var ids=[c.linerId,c.lipstickId,c.glossId].map(function(i){return i?C.get(i):null}),txt=["Liner","Lipstick","Gloss"].map(function(n,i){return ids[i]?n+": "+C.label(ids[i]):null}).filter(Boolean);
+  return h("li",{class:"item"},h("div",null,h("h4",{text:c.name||"Untitled cocktail"}),h("p",{text:txt.join("  ·  ")}),c.notes&&h("p",{text:c.notes})),h("button",{type:"button",class:"sm",onclick:function(){C.Lip.remove(c.id);drawSaved()}},"Remove"))}):[h("li",{class:"note"},"No saved combinations yet.")])}drawSaved();
+ var fam=(C.profile().linerColorFamilies||[]);
+ main.replaceChildren(h("section",{class:"blk"},h("h2",{text:"Lip Cocktail Generator"}),h("div",{class:"panel"},
+  h("div",{class:"form2"},fld("1. Lip liner",sel.l),fld("2. Lipstick",sel.s),fld("3. Gloss",sel.g)),
+  fam.length>0&&h("p",{class:"note",text:"Your liner color families: "+fam.join(", ")+". Individual liner shades are not recorded yet, so add shade names in the Cabinet tab for better matching."}),prev,
+  h("div",{class:"form2"},fld("Name",name),fld("Notes",notes)),
+  h("div",{class:"tools",style:"margin-top:12px"},h("button",{type:"button",class:"btn alt",onclick:function(){sel.l.value=rnd(liners);sel.s.value=rnd(sticks);sel.g.value=rnd(gloss);pv()}},"Surprise me"),
+   h("button",{type:"button",class:"btn",onclick:function(){if(!sel.l.value&&!sel.s.value&&!sel.g.value)return toast("Choose at least one layer");C.Lip.save({name:name.value.trim(),notes:notes.value.trim(),linerId:sel.l.value||null,lipstickId:sel.s.value||null,glossId:sel.g.value||null});name.value="";notes.value="";toast("Combination saved");drawSaved()}},"Save combination")))),
+  h("section",{class:"blk"},h("h2",{text:"Saved combinations"}),saved))}
+/* ---------- hair ---------- */
+function vHair(){if(!C.active()){main.replaceChildren(emptyNote());return}
+ var s1=h("select",{"aria-label":"Hairstyle"},options(R.hairStyles.map(function(s){return{v:s.id,l:s.name}}),R.hairStyles[0].id)),s2=h("select",{"aria-label":"Hair condition"},options(R.hairConditions,"fresh")),out=h("div");
+ function names(recs){return recs.map(C.label).join(", ")}
+ function go(){var res=C.hairRecipe(s1.value,s2.value);
+  function row(g){return h("li",{class:"item"},h("div",null,h("h4",{text:g.label}),h("p",{text:g.recs.length?names(g.recs):"Not in your cabinet"})),h("span",{class:"tag "+(g.recs.length?"id":"warn"),text:g.recs.length?"Owned":"Missing"}))}
+  out.replaceChildren(h("div",{class:"panel"},h("h3",{text:res.style.name,style:"font-size:30px"}),h("p",{class:"note",text:"About "+res.minutes+" minutes · "+(res.ready?"You own everything this needs.":"Missing: "+res.missing.join(", ")+".")}),
+   h("ul",{class:"list"},res.tools.concat(res.products).map(row),res.accessories&&row(res.accessories),res.finish&&res.finish.recs.length>0&&row(res.finish)),
+   res.oil.length>0&&h("p",{class:"note",text:"Optional finish: "+names(res.oil.slice(0,2))+" on the ends."}),res.perfume.length>0&&h("p",{class:"note",text:"Hair fragrance: "+names(res.perfume)}),
+   h("h4",{text:"Steps",style:"font-size:24px;margin-top:14px"}),h("ol",{class:"steps"},res.steps.map(function(s){return h("li",{text:s})}))))}
+ s1.addEventListener("change",go);s2.addEventListener("change",go);go();
+ main.replaceChildren(h("section",{class:"blk"},h("h2",{text:"Hair Recipe Generator"}),h("div",{class:"form2",style:"margin-bottom:14px"},fld("Hairstyle",s1),fld("Hair condition today",s2)),out))}
+/* ---------- scents ---------- */
+function vScent(){if(!C.active()){main.replaceChildren(emptyNote());return}
+ var f={occasion:"",mood:"",season:""},out=h("div");
+ var so=h("select",{"aria-label":"Occasion"},options(F.occasions.concat(DR.extraOccasions||[]),"","Any occasion")),sm=h("select",{"aria-label":"Mood"},options(DR.moods,"","Any mood")),ss=h("select",{"aria-label":"Season"},options(R.seasons,"","Any season"));
+ function go(){f={occasion:so.value,mood:sm.value,season:ss.value};var any=f.occasion||f.mood||f.season;
+  var list=C.scents(f).filter(function(x){return !any||x.score>0||false}).sort(function(a,b){return b.score-a.score});
+  var untagged=C.scents({}).filter(function(x){return !x.tagged}),hair=C.all().filter(function(r){return r.ownership==="owned"&&r.subcategory==="Hair fragrance"});
+  function card(x){var a=x.rec.attrs||{};return h("li",{class:"item"},h("div",null,h("h4",{text:C.label(x.rec)}),h("p",{text:[(a.occasions||[]).join(", "),(a.mood||[]).join(", "),(a.seasons||[]).join(", ")].filter(Boolean).join(" · ")||"No tags yet"}),
+    a.description&&h("p",{text:a.description}),a.exactVariantConfirmed===false&&h("p",{text:"Exact variant not confirmed."}),a.tagsSource==="suggested"&&h("p",{text:"Tags are suggestions you can edit."})),h("button",{type:"button",class:"sm",onclick:function(){editDlg(x.rec.id)}},"Edit tags"))}
+  out.replaceChildren(h("h3",{text:any?"Matches":"All your fragrances",style:"font-size:26px;margin:10px 0"}),h("ul",{class:"list"},(any?list:C.scents({}).sort(function(a,b){return(b.tagged?1:0)-(a.tagged?1:0)})).map(card)),
+   any&&!list.length&&h("p",{class:"note",text:"Nothing tagged for that combination yet. Add occasions, moods and seasons to your fragrances with Edit tags."}),
+   any&&untagged.length>0&&h("p",{class:"note",text:untagged.length+" fragrance"+(untagged.length>1?"s have":" has")+" no tags yet, so "+(untagged.length>1?"they are":"it is")+" not matched."}),
+   hair.length>0&&[h("h3",{text:"Hair fragrance",style:"font-size:26px;margin:16px 0 8px"}),h("ul",{class:"list"},hair.map(function(r){return h("li",{class:"item"},h("h4",{text:C.label(r)}))}))])}
+ [so,sm,ss].forEach(function(s){s.addEventListener("change",go)});go();
+ main.replaceChildren(h("section",{class:"blk"},h("h2",{text:"The Scent Library"}),h("div",{class:"form2",style:"margin-bottom:6px"},fld("Occasion",so),fld("Mood",sm),fld("Season",ss)),out))}
+/* ---------- looks ---------- */
+function vLooks(){if(!C.active()){main.replaceChildren(emptyNote());return}
+ var shop=C.shop(),sel=h("select",{"aria-label":"Product"},[h("option",{value:""},"Choose a product")].concat(C.all().filter(function(r){return r.ownership==="owned"&&r.category!=="Fragrance"&&r.category!=="Tools"}).map(function(r){return h("option",{value:r.id},r.category+" · "+C.label(r))}))),out=h("div");
+ function go(){var r=sel.value&&C.get(sel.value);if(!r){out.replaceChildren(h("p",{class:"note",text:"Pick a product to see which looks it can support."}));return}
+  var m=C.productLooks(r),lab={exact:"Direct match",alt:"Works as a stand-in",manual:"Marked by you"};
+  out.replaceChildren(m.length?h("ul",{class:"list"},m.map(function(x){return h("li",{class:"item"},h("div",null,h("h4",null,h("a",{href:x.cand.href,text:x.cand.name})),h("p",{text:x.type?"For: "+x.type:"You marked this product as compatible"})),h("span",{class:"tag id",text:lab[x.kind]}))})):h("p",{class:"note",text:"No looks use this kind of product yet."}))}
+ sel.addEventListener("change",go);go();
+ main.replaceChildren(h("section",{class:"blk"},h("h2",{text:"Shop My Vanity"}),h("p",{class:"note",text:"Looks ranked by how much of them you can do with products you already own."+((C.profile().confirmedNotOwned||[]).length?" "+C.profile().confirmedNotOwned.join(", ")+" are not in your inventory, so looks that need them show as missing.":"")}),
+  h("ul",{class:"list"},shop.map(function(s){var full=s.pct===100;return h("li",{class:"item"},h("div",null,h("h4",null,h("a",{href:s.cand.href,text:s.cand.name})),h("p",{text:s.missing.length?"Missing: "+s.missing.join(", "):"Everything you need is in your cabinet."})),
+   h("div",{style:"text-align:right"},h("span",{class:"tag "+(full?"id":""),text:full?"Complete with owned products":s.covered+" of "+s.total+" covered"}),h("div",{class:"bar",style:"margin-top:6px","aria-hidden":"true"},h("i",{style:"width:"+s.pct+"%"}))))}))),
+  h("section",{class:"blk"},h("h2",{text:"Product-to-Look Matching"}),h("div",{class:"form2",style:"margin-bottom:10px"},fld("Product",sel)),out))}
+function emptyNote(){return h("div",{class:"empty"},h("h2",{text:"Start with your cabinet"}),h("p",{text:"This section works from the products you own."}),h("div",{class:"tools"},h("button",{class:"btn",type:"button",onclick:function(){st.tab="cabinet";draw()}},"Open the Cabinet")))}
+draw();
+})();
+</script></body></html>

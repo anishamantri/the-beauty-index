@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dress Me, Vesper · The Beauty Index</title>
+<meta name="description" content="Tell Vesper the occasion, your outfit color, mood, time and hair. She recommends a complete look from The Face Files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--parch:#f6efe0;--parch2:#efe5d0;--paper:#fbf7ec;--ink:#2a1d18;--muted:#6d5b4f;--burg:#6e2433;--gold:#a58a55;--goldtx:#7a5f1f;--line:rgba(122,95,31,.32);
+ --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--sans);background:radial-gradient(1200px 600px at 10% -10%,rgba(185,133,138,.13),transparent 60%),radial-gradient(900px 500px at 100% 0,rgba(165,138,85,.14),transparent 60%),var(--parch)}
+a{color:inherit}:focus-visible{outline:2px solid var(--burg);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.back{display:inline-block;margin-top:20px;font:500 12px var(--mono);letter-spacing:.08em;text-decoration:none;color:var(--muted)}.back:hover{color:var(--burg)}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--goldtx)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05}
+.masthead{text-align:center;padding:26px 0 4px}
+.masthead h1{font-size:clamp(44px,8.5vw,84px);margin:10px 0 8px}
+.masthead .sub{font:italic 500 clamp(20px,3vw,27px)/1.25 var(--serif);color:var(--burg);margin:0}
+.masthead .desc{max-width:56ch;margin:12px auto 0;color:var(--muted)}
+.orn{display:flex;align-items:center;gap:14px;max-width:420px;margin:20px auto 0;color:var(--gold)}.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.atelier{display:grid;grid-template-columns:340px minmax(0,1fr);gap:34px;margin-top:28px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:20px 18px;box-shadow:0 8px 22px -16px rgba(42,29,24,.5);position:sticky;top:16px}
+.panel h2{font-size:28px;margin-bottom:2px}.panel .hint{font:italic 500 16px var(--serif);color:var(--muted);margin:0 0 6px}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--goldtx);padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:500 12px var(--mono);letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--parch);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--burg)}.chip[aria-pressed="true"]{background:var(--burg);border-color:var(--burg);color:#fff}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swb{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:2px;cursor:pointer;font:500 10px var(--mono);letter-spacing:.04em;color:var(--muted);width:52px}
+.swb i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(42,29,24,.3);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3)}
+.swb[aria-pressed="true"] i{outline:2px solid var(--burg);outline-offset:2px}.swb[aria-pressed="true"]{color:var(--burg)}
+.btn{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:12px 20px;border-radius:999px;border:1px solid var(--burg);background:var(--burg);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:#561b28}.btn.alt{background:transparent;color:var(--burg)}.btn.alt:hover{background:rgba(110,36,51,.08)}
+.panel .btn{width:100%;margin-top:20px}
+.stage{min-width:0}
+.empty{border:1px dashed var(--line);border-radius:4px;padding:40px 24px;text-align:center;color:var(--muted);font:italic 500 22px/1.3 var(--serif)}
+.result{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:30px;align-items:start}
+.figure .card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px;box-shadow:0 8px 22px -16px rgba(42,29,24,.5)}
+.plate{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,var(--parch2),#e8d9bd)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.plate.has img{opacity:1}
+.ph{position:absolute;inset:8px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}.plate.has .ph{display:none}
+.ph .num{font:600 64px/1 var(--serif);color:rgba(110,36,51,.25)}.ph .nm{font:italic 500 20px var(--serif);color:var(--muted)}.ph .soon{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--goldtx)}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(42,29,24,.25)}
+.actions{display:grid;gap:10px;margin-top:14px}
+.res h2{font-size:clamp(38px,5vw,56px);margin:6px 0 6px}.lead{font:italic 500 clamp(20px,2.4vw,25px)/1.3 var(--serif);color:var(--burg);margin:0 0 12px}
+.why{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:7px}.why li{font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--burg);color:var(--burg);border-radius:999px}
+.warn{font:italic 500 17px var(--serif);color:var(--muted);margin:8px 0 0}
+section.blk{margin-top:26px}.blk h3{font-size:26px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:12px;display:flex;gap:12px;align-items:baseline}
+.blk h3{flex-wrap:wrap}.blk h3 small{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--goldtx)}
+.pal{display:flex;flex-wrap:wrap;gap:14px}.sw{display:flex;flex-direction:column;align-items:center;gap:5px;width:84px;text-align:center}
+.sw .dot{width:56px;height:56px;border-radius:50%;border:1px solid rgba(42,29,24,.2);box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}.sw b{font:600 15px/1.1 var(--serif)}.sw code{font:400 10px var(--mono);color:var(--muted)}
+.style{display:grid;grid-template-columns:1fr;gap:10px}.style div{padding:12px 14px;border:1px solid var(--line);background:var(--paper);border-radius:4px}
+.style b{display:block;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--goldtx);margin-bottom:3px}.style p{margin:0}.style .wide{grid-column:1/-1}.style .extra{margin-top:6px;font-size:14px;color:var(--muted)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}ol.steps li{counter-increment:s;position:relative;padding:0 0 12px 50px}
+ol.steps li::before{content:counter(s,upper-roman);position:absolute;left:0;top:-2px;width:36px;text-align:center;font:600 21px var(--serif);color:var(--burg);border-right:1px solid var(--line);padding-right:8px}
+.kit{display:flex;flex-wrap:wrap;gap:8px}.kit button{font:500 12px var(--mono);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.kit button[aria-pressed="true"]{border-color:var(--burg);color:var(--burg);background:rgba(110,36,51,.07)}
+.kit button[aria-pressed="true"]::before{content:"✓ "}.kit button[aria-pressed="false"]::before{content:"+ "}
+.note{font:italic 500 16px var(--serif);color:var(--muted);margin:10px 0 0}
+.saved{margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}.saved h2{font-size:32px;margin-bottom:12px}
+.slist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sitem{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px;display:grid;grid-template-columns:72px 1fr;gap:12px}
+.sitem .plate{width:72px}.sitem .ph .num{font-size:24px}.sitem .ph .nm,.sitem .ph .soon,.sitem .ph .dots{display:none}.sitem .ph{inset:4px}
+.sitem h3{font-size:21px}.sitem p{margin:2px 0 6px;font:500 10.5px var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.sitem .row{display:flex;gap:12px}.link{background:none;border:0;padding:0;font:500 12px var(--mono);color:var(--burg);text-decoration:underline;cursor:pointer}
+.cablist{list-style:none;margin:0;padding:0;display:grid;gap:5px}.cablist li{font-size:15px;padding:6px 10px;border:1px solid var(--line);background:var(--paper);border-radius:4px}.cablist li.miss{border-style:dashed;color:var(--muted)}.cablist b{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--goldtx)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font:500 12px var(--mono);letter-spacing:.05em;opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+footer{margin:48px 0 36px;text-align:center;color:var(--muted);font:italic 500 16px var(--serif)}
+@media (max-width:900px){.atelier{grid-template-columns:1fr}.panel{position:static}.slist{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.wrap{padding:0 14px}.result{grid-template-columns:1fr}.figure{max-width:340px;margin:0 auto;width:100%}.style{grid-template-columns:1fr}.slist{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="recipe-view.css">
+</head>
+<body>
+<div class="wrap">
+ <a class="back" href="index.html">← The Beauty Index</a>
+ <header class="masthead"><div class="eyebrow">The Beauty Index · The Atelier</div><h1>Dress Me, Vesper</h1>
+  <p class="sub">Tell her the occasion. She will do the rest.</p>
+  <p class="desc">Answer five questions and Vesper chooses a complete look from The Face Files: makeup, hair, outfit, jewelry, nails and fragrance.</p><div class="orn" aria-hidden="true">❦</div></header>
+ <main class="atelier">
+  <form class="panel" id="form" aria-label="Look preferences"></form>
+  <section class="stage" id="stage" aria-live="polite" tabindex="-1"></section>
+ </main>
+ <section class="saved" id="saved" aria-label="Saved looks"></section>
+ <section class="saved rv" id="diary" aria-label="My Look Diary"></section>
+ <footer>Looks and product suggestions are editable. Saved looks stay in this browser only.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="text-align:center;padding:40px">Dress Me, Vesper needs JavaScript.</p></noscript>
+<script src="face-files-data.js"></script>
+<script src="dress-me-rules.js"></script>
+<script src="vesper-recipes.js"></script>
+<script src="cabinet-rules.js"></script>
+<script src="cabinet-engine.js"></script>
+<script src="dress-me-engine.js"></script>
+<script src="recipe-view.js"></script>
+<script>
+(function(){
+"use strict";
+var F=window.FACEFILES,R=window.DRESSME_RULES,DM=window.DressMe,BY={};F.looks.forEach(function(l){BY[l.slug]=l});
+var inp={occasion:"",color:"",mood:"",time:"",hair:"",hairCondition:""},history=[],cur=null,inv=DM.Inventory.load();
+function h(tag,attrs){var e=document.createElement(tag),i=2,k;
+ if(attrs)for(k in attrs){var v=attrs[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v)}
+ for(;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;if(Array.isArray(c))c.forEach(function(x){if(x!=null)e.appendChild(typeof x==="string"?document.createTextNode(x):x)});else e.appendChild(typeof c==="string"?document.createTextNode(c):c)}return e}
+function roman(n){var r=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]],s="";r.forEach(function(p){while(n>=p[0]){s+=p[1];n-=p[0]}});return s}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},1800)}
+/* components */
+function Plate(l,eager){var f=h("figure",{class:"plate"});
+ f.appendChild(h("div",{class:"ph","aria-hidden":"true"},h("div",{class:"soon",text:"Illustration coming"}),h("div",{class:"num",text:String(l.plate)}),h("div",{class:"nm",text:l.name}),h("div",{class:"dots"},l.palette.slice(0,4).map(function(p){var i=h("i");i.style.background=p.h;return i}))));
+ if(l.ready){var im=h("img",{alt:l.alt||l.name,width:800,height:1000,decoding:"async",loading:eager?"eager":"lazy",src:F.site.imageFolder+l.slug+"."+(l.ext||F.site.imageExt)});
+  im.addEventListener("load",function(){f.classList.add("has")});im.addEventListener("error",function(){im.remove()});f.appendChild(im)}return f}
+function Group(label,items,key,any){var box=h("div",{class:"chips"});
+ (any?["Any"]:[]).concat(items).forEach(function(it){var val=(it==="Any")?"":(it.v!==undefined?String(it.v):it),lab=it.l||it;
+  box.appendChild(h("button",{type:"button",class:"chip","aria-pressed":String(inp[key]===val),onclick:function(){inp[key]=val;buildForm()}},lab))});
+ return h("fieldset",null,h("legend",{text:label}),box)}
+function Colors(){var box=h("div",{class:"swatches"});
+ box.appendChild(h("button",{type:"button",class:"swb","aria-pressed":String(inp.color===""),onclick:function(){inp.color="";buildForm()}},h("i",{style:"background:conic-gradient(#1d1716,#f4ecd8,#a4182b,#3f5b46,#2f4568,#1d1716)"}),"Any"));
+ R.colors.forEach(function(c){box.appendChild(h("button",{type:"button",class:"swb","aria-pressed":String(inp.color===c.n),"aria-label":c.n,onclick:function(){inp.color=c.n;buildForm()}},h("i",{style:"background:"+c.h}),c.n))});
+ return h("fieldset",null,h("legend",{text:"Outfit color"}),box)}
+function buildForm(){var f=document.getElementById("form");
+ f.replaceChildren(h("h2",{text:"The Dressing Room"}),h("p",{class:"hint",text:"Leave any question on “Any”."}),
+  Group("Occasion",F.occasions.concat(R.extraOccasions||[]),"occasion",true),Colors(),Group("Mood",R.moods,"mood",true),Group("Time available",R.times,"time",true),Group("Hair",R.hair,"hair",true),Group("Hair condition (optional)",window.CABINET_RULES.hairConditions,"hairCondition",true),
+  h("button",{type:"submit",class:"btn"},cur?"Dress me again":"Dress me"))}
+function summary(i){return[i.occasion,i.color&&i.color+" outfit",i.mood,i.time&&"up to "+i.time+" min",i.hair&&i.hair+" hair",i.hairCondition&&i.hairCondition+" hair condition"].filter(Boolean).join(" · ")||"Any"}
+function generate(regen,only){
+ inv=DM.Inventory.load();
+ var res=DM.recommend(inp,inv,{exclude:regen?history:[],only:only});
+ cur={res:res,inp:JSON.parse(JSON.stringify(inp))};if(history.indexOf(res.id)<0)history.push(res.id);if(history.length>=F.looks.length+(window.VESPER_RECIPES||[]).length)history=[res.id];
+ renderResult()}
+function Block(t,s,b){return h("section",{class:"blk"},h("h3",null,t,s&&h("small",{text:s})),b)}
+function renderResult(){var st=document.getElementById("stage");
+ if(!cur){st.replaceChildren(h("div",{class:"empty"},"Your look will appear here. Choose a few preferences and press “Dress me”."));return}
+ var r=cur.res;
+ if(r.kind==="recipe"){RecipeView.mount(st,r.recipe,{hairCondition:cur.inp.hairCondition,why:r.why,note:r.note,pageHref:"look-recipe.html#/"+r.id,onRegenerate:function(){generate(true)},onDiaryChange:renderDiary});return}
+ var l=r.look,saved=DM.Saved.all().some(function(x){return x.key===l.slug+"|"+JSON.stringify(cur.inp)});
+ var own=DM.types(l).map(function(t){var on=r.coverage.owned.indexOf(t)>-1;return h("button",{type:"button","aria-pressed":String(on),onclick:function(){DM.Inventory.toggleType(t);inv=DM.Inventory.load();cur.res=DM.recommend(cur.inp,inv,{only:l.slug});renderResult()}},t)});
+ var miss=r.coverage.missing.length;
+ st.replaceChildren(h("article",{class:"result res"},
+  h("div",{class:"figure"},h("div",{class:"card"},Plate(l,true)),
+   h("div",{class:"actions"},h("button",{type:"button",class:"btn",onclick:function(){generate(true)}},"Regenerate look"),
+    h("button",{type:"button",class:"btn alt",onclick:function(){if(DM.Saved.add(l.slug,cur.inp)){toast("Look saved");renderSaved();renderResult()}else toast("Already saved")}},saved?"Saved ✓":"Save look"),
+    h("a",{class:"btn alt",href:"face-files.html#/look/"+l.slug},"View full tutorial"))),
+  h("div",null,h("div",{class:"eyebrow",text:"Vesper recommends · Plate "+roman(l.plate)}),h("h2",{text:l.name}),h("p",{class:"lead",text:l.tagline}),
+   h("ul",{class:"why"},r.why.map(function(w){return h("li",{text:w})})),r.note&&h("p",{class:"warn",text:r.note}),
+   Block("Color palette","The shades",h("div",{class:"pal"},l.palette.map(function(p){var d=h("span",{class:"dot","aria-hidden":"true"});d.style.background=p.h;return h("div",{class:"sw"},d,h("b",{text:p.n}),h("code",{text:p.h}))}))),
+   Block("The ensemble","Hair, outfit and finishing touches",h("div",{class:"style"},
+    h("div",{class:"wide"},h("b",{text:"Hair"}),h("p",{text:l.hair}),r.hairNote&&h("p",{class:"extra",text:"For your preference: "+r.hairNote})),
+    h("div",null,h("b",{text:"Outfit"}),h("p",{text:l.clothing}),r.colorNote&&h("p",{class:"extra",text:r.colorNote})),
+    h("div",null,h("b",{text:"Jewelry"}),h("p",{text:l.accessories}),r.metal&&h("p",{class:"extra",text:"With your outfit color, lean toward "+r.metal+"."})),
+    h("div",null,h("b",{text:"Nails"}),h("p",{text:l.nails})),h("div",null,h("b",{text:"Fragrance"}),h("p",{text:l.fragrance})))),
+   Block("Application","Step by step",h("ol",{class:"steps"},l.steps.map(function(s){return h("li",{text:s})}))),
+   cabinetKit(l,r,own,miss)))) }
+function cabinetKit(l,r,own,miss){var C=window.Cabinet;
+ if(!C||!C.active())return Block("Your kit","Tap what you already own",[h("div",{class:"kit"},own),h("p",{class:"note",text:miss?"Still needed: "+r.coverage.missing.join(", ")+".":"You have everything this look calls for."}),h("p",{class:"note"},"Want this to use your real products? ",h("a",{href:"cabinet.html",style:"color:var(--burg)"},"Open The Cosmetic Cabinet"),".")]);
+ var cv=C.coverageForLook(l),tag=R.looks?null:null,tg=(window.DRESSME_RULES.looks[l.slug]||{hair:[],mood:[]}),style=C.styleFor(inp.hair||tg.hair[0]||"Down"),hr=C.hairRecipe(style.id,inp.hairCondition||"fresh");
+ var sc=C.scents({occasion:inp.occasion||l.occasions[0],mood:inp.mood||tg.mood[0],season:C.season()}).filter(function(x){return x.score>0}).sort(function(a,b){return b.score-a.score});
+ function line(it){var all=it.exact.concat(it.alt);return h("li",{class:it.status==="missing"?"miss":null},h("b",{text:it.label}),": "+(all.length?C.label(all[0])+(it.status==="alt"?" (stand-in)":"")+(all.length>1?" · also "+all.slice(1,3).map(C.label).join(", "):""):"not in your cabinet"))}
+ return Block("From your cabinet","Made with what you own",[
+  h("ul",{class:"cablist"},cv.items.map(line)),
+  h("p",{class:"note",text:cv.missing.length?"Missing: "+cv.missing.join(", ")+".":"Everything this look needs is in your cabinet."}),
+  h("h3",{text:"Hair with your tools",style:"font-size:22px;margin:14px 0 6px"}),
+  h("p",{class:"note",text:hr.style.name+" · about "+hr.minutes+" min · "+(hr.ready?"you own the tools it needs":"missing: "+hr.missing.join(", "))+(hr.tools.length?". Uses "+hr.tools.map(function(t){return t.recs.map(C.label).join(", ")||t.label}).join(" and ")+".":".")}),
+  sc.length>0&&h("p",{class:"note",text:"Fragrance: "+C.label(sc[0].rec)+" (fits "+sc[0].why.join(", ")+")"+(sc[1]?". Or "+C.label(sc[1].rec)+".":".")})])}
+function renderSaved(){var box=document.getElementById("saved"),all=DM.Saved.all();
+ if(!all.length){box.replaceChildren(h("h2",{text:"Saved looks"}),h("p",{class:"note",text:"Nothing saved yet. Press “Save look” on a recommendation to keep it here."}));return}
+ box.replaceChildren(h("h2",{text:"Saved looks"}),h("ul",{class:"slist"},all.map(function(s){var l=BY[s.slug];if(!l)return null;
+  return h("li",{class:"sitem"},Plate(l),h("div",null,h("h3",{text:l.name}),h("p",{text:summary(s.inputs)}),
+   h("div",{class:"row"},h("button",{type:"button",class:"link",onclick:function(){inp=JSON.parse(JSON.stringify(s.inputs));buildForm();generate(false,s.slug);document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"start"})}},"Open"),
+    h("button",{type:"button",class:"link",onclick:function(){DM.Saved.remove(s.key);renderSaved();if(cur)renderResult()}},"Remove"))))})))}
+document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();generate(!!cur&&JSON.stringify(cur.inp)===JSON.stringify(inp));buildForm();var s=document.getElementById("stage");if(window.innerWidth<=900)s.scrollIntoView({behavior:"smooth",block:"start"})});
+function renderDiary(){RecipeView.diary(document.getElementById("diary"),{onDiaryChange:renderDiary,onOpen:function(rec,shade){cur={res:{kind:"recipe",id:rec.id,recipe:rec,why:[],note:"",alternatives:[]},inp:JSON.parse(JSON.stringify(inp))};renderResult();document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"start"})}})}
+buildForm();renderResult();renderSaved();renderDiary();
+})();
+</script>
+</body>
+</html>

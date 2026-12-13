@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look Recipe · The Beauty Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--parch:#f6efe0;--parch2:#efe5d0;--paper:#fbf7ec;--ink:#2a1d18;--muted:#6d5b4f;--burg:#6e2433;--gold:#a58a55;--goldtx:#7a5f1f;--line:rgba(122,95,31,.32);--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:400 16px/1.6 var(--sans);background:radial-gradient(1200px 600px at 10% -10%,rgba(185,133,138,.13),transparent 60%),radial-gradient(900px 500px at 100% 0,rgba(165,138,85,.14),transparent 60%),var(--parch)}
+a{color:inherit}:focus-visible{outline:2px solid var(--burg);outline-offset:3px}.wrap{max-width:1120px;margin:0 auto;padding:0 22px 40px}
+.back{display:inline-block;margin:20px 16px 14px 0;font:500 12px var(--mono);letter-spacing:.08em;text-decoration:none;color:var(--muted)}.back:hover{color:var(--burg)}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--goldtx)}
+.list{list-style:none;padding:0;display:grid;gap:12px}.list a{display:block;padding:16px;border:1px solid var(--line);background:var(--paper);border-radius:4px;text-decoration:none;font:600 24px var(--serif)}
+.saved{margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
+@media (max-width:640px){.wrap{padding:0 14px 40px}}
+</style>
+<link rel="stylesheet" href="recipe-view.css">
+</head>
+<body><div class="wrap">
+ <a class="back" href="index.html">← The Beauty Index</a><a class="back" href="dress-me-vesper.html">← Dress Me, Vesper</a>
+ <main id="app" tabindex="-1"></main>
+ <section class="saved rv" id="diary" aria-label="My Look Diary"></section>
+</div>
+<script src="face-files-data.js"></script><script src="dress-me-rules.js"></script><script src="vesper-recipes.js"></script><script src="cabinet-rules.js"></script><script src="cabinet-engine.js"></script><script src="dress-me-engine.js"></script><script src="recipe-view.js"></script>
+<script>
+(function(){var app=document.getElementById("app");
+ function diary(){RecipeView.diary(document.getElementById("diary"),{onDiaryChange:diary,onOpen:function(r){location.hash="#/"+r.id;route()}})}
+ function route(){var m=location.hash.match(/^#\/([\w-]+)/),r=m&&RecipeView.find(m[1]);
+  if(r){document.title=r.title+" · The Beauty Index";RecipeView.mount(app,r,{onDiaryChange:diary})}
+  else{var ul=document.createElement("ul");ul.className="list";window.VESPER_RECIPES.forEach(function(x){var li=document.createElement("li"),a=document.createElement("a");a.href="#/"+x.id;a.textContent=x.title;li.appendChild(a);ul.appendChild(li)});
+   var e=document.createElement("div");e.className="eyebrow";e.textContent="Look recipes";app.replaceChildren(e,ul)}
+  diary()}
+ window.addEventListener("hashchange",route);route()})();
+</script></body></html>
